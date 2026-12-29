@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codeteam"
+version = "0.3.0"
+description = "CodeTeam coordinator for Plane tickets, reviewed GitHub pull requests and offline reports"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+codeteam = "codeteam.__main__:main"
+ct-report = "pilot.cli:main"
+
+[tool.setuptools]
+packages = ["codeteam", "pilot"]
+
+[tool.setuptools.package-data]
+pilot = ["tests/*.py"]
+codeteam = ["vendor/*.tar.gz", "vendor/NOTICE.md"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 104
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
